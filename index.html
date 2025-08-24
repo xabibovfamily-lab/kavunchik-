@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кавуни від Давида — 15 грн/кг</title>
+  <meta name="description" content="Соковиті кавуни від Давида по 15 грн/кг — приїжджайте!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0b0f14; --bg2:#0f1b2a; --bg3:#101820;
+      --accent:#2ee078; --accent-2:#23c468; --text:#e8f2ec; --muted:#a8b3ad;
+      --glass: rgba(255,255,255,0.06); --glass-stroke: rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 85% 10%, #103a2a44, transparent 60%),
+        radial-gradient(900px 700px at 10% 90%, #19446355, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+      overflow-x:hidden;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap:48px;
+      max-width:1100px; margin:0 auto; padding:56px 24px 80px;
+      align-items:center;
+    }
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr; gap:28px; padding:28px 18px 64px;}
+    }
+
+    .card{
+      background:var(--glass);
+      border:1px solid var(--glass-stroke);
+      border-radius:24px; padding:28px; backdrop-filter: blur(10px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    h1{
+      font-size: clamp(28px, 4.2vw, 50px);
+      line-height:1.1; margin:0 0 14px; letter-spacing:0.2px;
+      text-shadow: 0 2px 16px rgba(46,224,120,0.15);
+    }
+    .lead{
+      color:var(--muted);
+      font-size: clamp(16px, 2.1vw, 18px);
+      line-height:1.6;
+      margin:0 0 18px;
+    }
+    .price{
+      display:inline-block; margin:8px 0 18px; padding:8px 14px; border-radius:999px;
+      background:linear-gradient(90deg, #1b5c3a, #13462d);
+      border:1px solid #2a7a4e77; color:#eafff4; font-weight:700; letter-spacing:0.3px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 20px rgba(35,196,104,0.18);
+    }
+
+    .cta-wrap{
+      position:relative; display:flex; align-items:center; gap:20px; margin-top:8px;
+      flex-wrap:wrap;
+    }
+
+    .arrow{
+      display:flex; align-items:center; gap:10px; user-select:none;
+      font-weight:600; color:#dfffea; opacity:0.9;
+      animation: floaty 2.4s ease-in-out infinite;
+      text-wrap: balance;
+    }
+    .arrow svg{
+      width:28px; height:28px; filter: drop-shadow(0 2px 8px rgba(46,224,120,0.35));
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0) }
+      50%{ transform: translateY(-4px) }
+    }
+
+    .btn{
+      position:relative; display:inline-flex; align-items:center; gap:10px;
+      padding:14px 20px; border-radius:16px; border:1px solid #2a7a4e88;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color:#032212; text-decoration:none; font-weight:800;
+      letter-spacing:0.3px;
+      box-shadow: 0 0 20px rgba(46,224,120,0.55), 0 0 40px rgba(46,224,120,0.35);
+      transform: translateZ(0);
+      transition: transform .15s ease, filter .2s ease;
+      animation: glowPulse 2.5s ease-in-out infinite;
+    }
+    .btn:hover{ transform: translateY(-2px) scale(1.03); filter:saturate(1.1); }
+    .btn:active{ transform: translateY(0) scale(0.98) }
+    .btn small{opacity:0.8; font-weight:600}
+
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 20px rgba(46,224,120,0.5), 0 0 40px rgba(46,224,120,0.25); }
+      50% { box-shadow: 0 0 28px rgba(46,224,120,0.9), 0 0 55px rgba(46,224,120,0.45); }
+    }
+
+    .photo{
+      position:relative; border-radius:28px; overflow:hidden; isolation:isolate;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06) inset;
+      aspect-ratio: 4 / 3; background:#0b1216;
+    }
+    .photo img{
+      width:100%; height:100%; object-fit:cover; display:block;
+      transform: scale(1.02);
+      filter: contrast(1.05) saturate(1.05);
+    }
+    .glow{
+      position:absolute; inset:auto -12% -12% -12%; height:50%;
+      background: radial-gradient(60% 80% at 50% 100%, rgba(46,224,120,0.35), transparent 70%);
+      pointer-events:none; z-index:-1;
+    }
+
+    footer{
+      max-width:1100px; margin:0 auto; padding:0 24px 46px; color:#9fb1aa;
+      font-size:13px; text-align:center;
+    }
+    code{
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); padding:2px 6px; border-radius:8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <section class="card">
+      <h1>Привіт, Я Давид, мені 17 років</h1>
+      <p class="lead">
+        Я працюю на свинофермі, де черпаю гімно не тільки лопаю ай черпаком. Але заробітна плата мене не влаштовувала, тому пішов у поля та вибрав ділянку землі яка була вся в бур'янах. Розчистив та посадив кавуни. Тому зараз саме пік, приходьте купляйте по <strong>15 грн/кг</strong> — ХАЛЯВА. В мене племеник брав то вже 2 роки ходить.
+      </p>
+      <span class="price">Кавуни — 15 грн/кг</span>
+
+      <div class="cta-wrap">
+        <a
+          class="btn"
+          href="https://t.me/380986437796"
+          target="_blank"
+          rel="noopener"
+          aria-label="Написати Давиду в Telegram за номером +380986437796"
+        >
+          <!-- Telegram glyph -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.036 15.59 8.86 19.07c.487 0 .698-.209.949-.459l2.279-2.191 4.726 3.459c.866.477 1.483.227 1.721-.803l3.118-14.63.001-.001c.277-1.29-.466-1.795-1.316-1.48L2.018 9.62c-1.273.494-1.254 1.203-.217 1.526l5.799 1.81L18.89 6.273c.615-.381 1.175-.17.714.211L9.036 15.59z"/>
+          </svg>
+          Написати Давиду
+          <small>(Смачний Кавунчик)</small>
+        </a>
+
+        <div class="arrow" aria-hidden="true">
+          <span>Тицяй сюди</span>
+          <!-- Animated arrow -->
+          <svg viewBox="0 0 24 24">
+            <path d="M4 12h14m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top:16px;font-size:15px">
+        Якщо посилання не відкривається — зателефонуйте:
+        <a href="tel:+380986437796" style="color:#aef2cf; font-weight:600; text-decoration:none">+380&nbsp;98&nbsp;643&nbsp;77&nbsp;96</a>
+      </p>
+    </section>
+
+
+  <footer>
+    Сайт створено за підтримки нашого спонсора Владислава Кузнецова&gt;</code>.
+  </footer>
+</body>
+</html>
